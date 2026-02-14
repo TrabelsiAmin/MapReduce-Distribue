@@ -6,6 +6,8 @@ import (
 	"time"
 )
 
+// Note: Master struct should have startTime field defined as: startTime time.Time
+
 // HealthCheckHandler handles health check requests
 func (m *Master) HealthCheckHandler(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodGet {

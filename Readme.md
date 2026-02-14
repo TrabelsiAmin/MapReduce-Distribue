@@ -275,11 +275,81 @@ Besoin d'aide? Consultez:
 - Tests dans `tests/`
 - Exemples dans `input/` et `web/`
 
-## 👥 Équipe
+## 👥 Contributeurs
 
-- **Aymen Jeddou**
-- **Abderrahim Neji**
-- **Mohamed Amine Trabelsi**
+Ce projet est développé par une équipe talentueuse:
+
+| Contributeur           | Rôle                    | GitHub                                           |
+| ---------------------- | ----------------------- | ------------------------------------------------ |
+| Amine Trabelsi         | Project Admin & DevOps  | [@TrabelsiAmin](https://github.com/TrabelsiAmin) |
+| Aymen Jeddou           | Core Developer          | -                                                |
+| Abderrahim Neji        | Contributor & Requester | -                                                |
+| Mohamed Amine Trabelsi | Team Member             | -                                                |
+
+### Comme Contribuer
+
+Nous accueillons les contributions de qualité! Voici le processus:
+
+1. **Fork ou Cloner** le repository
+
+   ```bash
+   git clone https://github.com/TrabelsiAmin/MapReduce-Distribue.git
+   ```
+
+2. **Créer une branche feature**
+
+   ```bash
+   git checkout -b feat/your-feature  # Nouvelle feature
+   git checkout -b fix/your-bug       # Correction
+   git checkout -b docs/improvements  # Documentation
+   ```
+
+3. **Faire vos changements et tester**
+
+   ```bash
+   make fmt          # Formater le code
+   make vet          # Vérifier les erreurs
+   make test         # Exécuter les tests
+   ```
+
+4. **Committer avec message clair**
+
+   ```bash
+   git commit -m "feat: Add cool feature"
+   # Types disponibles: feat, fix, docs, test, refactor, perf
+   ```
+
+5. **Pousser et créer une Pull Request**
+   ```bash
+   git push origin feat/your-feature
+   ```
+   Puis sur GitHub: cliquez **"Compare & pull request"**
+
+### ✅ Checklist avant PR
+
+- [ ] Tests passent : `make test`
+- [ ] Code formaté : `make fmt`
+- [ ] Pas de warnings : `make vet`
+- [ ] Commit message clair et spécifique
+- [ ] Documentation mise à jour (si nécessaire)
+- [ ] Pas de dépendances inutiles
+
+### 👥 Notre Équipe
+
+| Contributeur               | Rôle           | Status           | Lien                                             |
+| -------------------------- | -------------- | ---------------- | ------------------------------------------------ |
+| **Amine Trabelsi**         | Administrateur | 🔴 Actif         | [@TrabelsiAmin](https://github.com/TrabelsiAmin) |
+| **Abderrahim Neji**        | Développeur    | 🟢 Collaborateur | abderrahim.neji@fsb.ucar.tn                      |
+| **Aymen Jeddou**           | Développeur    | 🔵 Invité        | -                                                |
+| **Mohamed Amine Trabelsi** | Membre         | 🔵 Invité        | -                                                |
+
+### 💬 Support & Communication
+
+- **Issues** : pour les bugs et demandes de features
+- **Pull Requests** : pour contribuer du code
+- **Discussions** : pour les questions et idées
+
+Nous accueillons toutes les contributions! 🎉
 
 ---
 
