@@ -1,0 +1,26 @@
+# Dockerfile for MapReduce Worker
+FROM golang:1.22-alpine AS builder
+
+RUN apk add --no-cache git make
+
+WORKDIR /app
+COPY . .
+
+RUN go mod download
+RUN CGO_ENABLED=0 GOOS=linux go build -a -installsuffix cgo -o worker ./cmd/worker
+
+# Final stage
+FROM alpine:latest
+
+RUN apk --no-cache add ca-certificates
+
+WORKDIR /root/
+
+COPY --from=builder /app/worker .
+
+# Environment variables provided by docker-compose
+# MASTER_ADDR: Address of the master
+# WORKER_ID: Unique worker identifier
+
+ENTRYPOINT ["/root/worker"]
+CMD ["-master", "${MASTER_ADDR}:1234", "-id", "${WORKER_ID}"]

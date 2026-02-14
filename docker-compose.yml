@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  master:
+    build: .
+    container_name: mapreduce-master
+    ports:
+      - "1234:1234"
+      - "8080:8080"
+    environment:
+      - JOB_NAME=testjob
+      - N_REDUCE=2
+    volumes:
+      - ./input:/root/input
+      - ./outputs:/root/outputs
+    networks:
+      - mapreduce-network
+    command: [
+      "/root/master",
+      "-job", "testjob",
+      "-files", "input/input1.txt,input/input2.txt",
+      "-nreduce", "2"
+    ]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  worker1:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: mapreduce-worker1
+    depends_on:
+      - master
+    environment:
+      - MASTER_ADDR=master:1234
+      - WORKER_ID=worker1
+    networks:
+      - mapreduce-network
+    restart: unless-stopped
+
+  worker2:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: mapreduce-worker2
+    depends_on:
+      - master
+    environment:
+      - MASTER_ADDR=master:1234
+      - WORKER_ID=worker2
+    networks:
+      - mapreduce-network
+    restart: unless-stopped
+
+  worker3:
+    build:
+      context: .
+      dockerfile: Dockerfile.worker
+    container_name: mapreduce-worker3
+    depends_on:
+      - master
+    environment:
+      - MASTER_ADDR=master:1234
+      - WORKER_ID=worker3
+    networks:
+      - mapreduce-network
+    restart: unless-stopped
+
+networks:
+  mapreduce-network:
+    driver: bridge
