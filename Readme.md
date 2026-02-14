@@ -275,7 +275,127 @@ Besoin d'aide? Consultez:
 - Tests dans `tests/`
 - Exemples dans `input/` et `web/`
 
-## 👥 Contributeurs
+## � Troubleshooting Avancé
+
+### Problème : Le master ne démarre pas
+
+**Symptômes:**
+
+```bash
+Error: Address already in use
+Error: Permission denied
+```
+
+**Solutions:**
+
+```bash
+# 1. Vérifier le port
+netstat -an | grep 1234
+
+# 2. Tuer le processus existant
+# Windows:
+taskkill /PID [PID] /F
+# Linux/Mac:
+kill -9 [PID]
+
+# 3. Changer le port
+export MASTER_PORT=1235
+./master -job testjob -files input/input1.txt -nreduce 2
+```
+
+### Problème : Les workers ne se connectent pas au master
+
+**Diagnostique:**
+
+```bash
+# 1. Vérifier la connectivité
+ping localhost
+netstat -an | grep 1234
+
+# 2. Logs du worker
+export LOG_LEVEL=DEBUG
+./worker -id worker1 -master localhost:1234
+
+# 3. Vérifier le firewall
+# Windows Firewall: Autoriser le port 1234
+# Linux: sudo ufw allow 1234
+```
+
+### Problème : Les tâches ne se complètent pas
+
+**Vérifications:**
+
+```bash
+# 1. Health check
+curl http://localhost:8080/api/health
+
+# 2. Voir les statistiques
+curl http://localhost:8080/api/stats
+
+# 3. Lister les tâches
+curl http://localhost:8080/api/tasks
+
+# 4. Vérifier les fichiers d'entrée
+ls -la input/
+file input/input1.txt
+```
+
+### Problème : Docker build échoue
+
+**Solutions:**
+
+```bash
+# 1. Nettoyer les images
+docker system prune -a
+
+# 2. Rebuild avec cache désactivé
+docker build --no-cache -t mapreduce:latest .
+
+# 3. Vérifier les permissions
+sudo usermod -aG docker $USER
+
+# 4. Logs complets
+docker build -t mapreduce:latest . --progress=plain
+```
+
+### Problème : Les résultats ne s'affichent pas
+
+**Vérifications:**
+
+```bash
+# 1. Fichier de résultat
+ls -la mrtmp.*
+
+# 2. Contenu du fichier
+cat mrtmp.testjob
+
+# 3. Permissions
+chmod 644 mrtmp.*
+
+# 4. Chemin complet
+pwd
+find . -name "mrtmp.*"
+```
+
+### Conseils de Debugging Général
+
+```bash
+# Activer les logs de debug
+export LOG_LEVEL=DEBUG
+
+# Tracer les appels RPC
+tcpdump -i lo port 1234       # Linux
+netsh trace start              # Windows
+
+# Profiler la performance
+./master -job testjob -files input/input3large.txt -nreduce 4
+
+# Vérifier la mémoire
+top                           # Linux
+Get-Process | Sort -Descending -Property WorkingSet | Select -First 5  # Windows
+```
+
+## �👥 Contributeurs
 
 Ce projet est développé par une équipe talentueuse:
 
